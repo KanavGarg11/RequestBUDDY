@@ -6,6 +6,22 @@ RequestBUDDY is a lightweight, responsive, client-side HTTP API testing and debu
 
 ---
 
+## Screenshots
+
+### 1. Dark Mode — `GET` Request & Syntax-Highlighted JSON Response
+![Dark Mode GET Request Example](./public/preview_image_1.png)
+
+### 2. Light Mode — `POST` Request with JSON Payload
+![Light Mode POST Request Example](./public/preview_image_2.png)
+
+### 3. Workspace Settings & Local Storage Preferences
+![Workspace Settings Example](./public/preview_image_3.png)
+
+### 4. Request History Tab with Method & Status Filters
+![History Tab Example](./public/preview_image_4.png)
+
+---
+
 ## Features Implemented
 
 ### Request Composer
