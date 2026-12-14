@@ -67,7 +67,7 @@ function SaveRequestModal(props) {
         <div className="space-y-1.5">
           <label
             htmlFor="save-request-name"
-            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="block text-xs font-medium text-ink"
           >
             Request Name
           </label>
@@ -83,7 +83,7 @@ function SaveRequestModal(props) {
         <div className="space-y-1.5">
           <label
             htmlFor="save-request-collection"
-            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="block text-xs font-medium text-ink"
           >
             Collection
           </label>
@@ -91,7 +91,7 @@ function SaveRequestModal(props) {
             id="save-request-collection"
             value={selectedCollectionId}
             onChange={(e) => setSelectedCollectionId(e.target.value)}
-            className="flex h-8 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-2.5 py-1 text-xs text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="flex h-8 w-full rounded-md border border-line bg-surface px-2.5 py-1 text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
           >
             {props.collections.map((col) => (
               <option key={col.id} value={col.id}>
@@ -107,7 +107,7 @@ function SaveRequestModal(props) {
           <div className="space-y-1.5">
             <label
               htmlFor="new-collection-inline"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="block text-xs font-medium text-ink"
             >
               New Collection Name
             </label>
@@ -124,7 +124,7 @@ function SaveRequestModal(props) {
           <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>
         )}
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
           <Button variant="ghost" size="sm" onClick={props.onClose}>
             Cancel
           </Button>

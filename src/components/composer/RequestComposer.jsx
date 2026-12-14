@@ -39,22 +39,22 @@ function RequestComposer(props) {
   const methodColor = METHOD_TEXT_COLORS[request.method] || METHOD_TEXT_COLORS.GET;
   const urlBoxBorder = props.urlError
     ? 'border-rose-500 focus-within:ring-2 focus-within:ring-rose-500 focus-within:border-rose-500'
-    : 'border-slate-300 dark:border-slate-700 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-indigo-500';
+    : 'border-line focus-within:ring-2 focus-within:ring-orange-500 focus-within:border-orange-500';
 
   return (
-    <section className="flex-1 flex flex-col border-b border-slate-200 dark:border-slate-800 min-h-[280px] md:min-h-0 overflow-hidden">
+    <section className="flex-1 flex flex-col border-b border-line min-h-[280px] md:min-h-0 overflow-hidden bg-surface">
       {/* URL bar + action buttons */}
       <form
         onSubmit={handleFormSubmit}
-        className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 space-y-2"
+        className="p-4 border-b border-line bg-panel/60 space-y-2"
       >
         <div className="flex flex-col sm:flex-row gap-2">
-          <div className={`flex-1 flex items-center rounded-lg border bg-white dark:bg-slate-900 shadow-xs overflow-hidden transition-colors ${urlBoxBorder}`}>
+          <div className={`flex-1 flex items-center rounded-lg border bg-surface shadow-xs overflow-hidden transition-colors ${urlBoxBorder}`}>
             <select
               value={request.method}
               onChange={(e) => props.onRequestChange({ method: e.target.value })}
               aria-label="HTTP Method"
-              className={`h-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 font-mono text-xs font-bold outline-none cursor-pointer shrink-0 ${methodColor}`}
+              className={`h-full px-3 py-2 bg-panel border-r border-line font-mono text-xs font-bold outline-none cursor-pointer shrink-0 ${methodColor}`}
             >
               {HTTP_METHODS.map((method) => (
                 <option key={method} value={method}>
@@ -68,7 +68,7 @@ function RequestComposer(props) {
               value={request.url}
               onChange={(e) => props.onRequestChange({ url: e.target.value })}
               aria-label="Request URL"
-              className="w-full px-3 py-2 text-xs font-mono bg-transparent text-slate-800 dark:text-slate-200 outline-none placeholder:text-slate-400"
+              className="w-full px-3 py-2 text-xs font-mono bg-transparent text-ink outline-none placeholder:text-muted/70"
               placeholder="https://jsonplaceholder.typicode.com/posts"
             />
           </div>
@@ -141,7 +141,7 @@ function RequestComposer(props) {
       </form>
 
       {/* composer tabs */}
-      <div className="px-4 pt-2 bg-white dark:bg-slate-950 shrink-0">
+      <div className="px-4 pt-2 bg-surface shrink-0">
         <Tabs
           tabs={composerTabs}
           activeTab={activeTab}
@@ -150,7 +150,7 @@ function RequestComposer(props) {
       </div>
 
       {/* tab content area */}
-      <div className="flex-1 p-4 overflow-y-auto bg-white dark:bg-slate-950">
+      <div className="flex-1 p-4 overflow-y-auto bg-surface">
         {activeTab === 'params' && (
           <KeyValueTable
             rows={request.params}

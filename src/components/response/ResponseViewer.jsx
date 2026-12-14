@@ -55,18 +55,18 @@ function ResponseViewer(props) {
       : '';
 
   return (
-    <section className="flex-1 flex flex-col min-h-[280px] md:min-h-0 bg-slate-50/30 dark:bg-slate-950/40">
+    <section className="flex-1 flex flex-col min-h-[280px] md:min-h-0 bg-canvas">
       {/* status code, time, and size bar */}
-      <div className="h-10 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+      <div className="h-10 px-4 border-b border-line bg-panel/50 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-muted uppercase tracking-wider">
             Response
           </span>
           {response && response.status !== null && (
             <div className="flex items-center gap-2">
               <StatusBadge status={response.status} />
               {response.statusText && (
-                <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <span className="text-xs font-medium text-ink">
                   {response.statusText}
                 </span>
               )}
@@ -75,7 +75,7 @@ function ResponseViewer(props) {
         </div>
 
         {response && (
-          <div className="flex items-center gap-4 text-xs font-mono text-slate-500">
+          <div className="flex items-center gap-4 text-xs font-mono text-muted">
             {response.durationMs !== null && (
               <span className="flex items-center gap-1" title="Elapsed request duration">
                 <Clock className="w-3.5 h-3.5" />
@@ -94,23 +94,23 @@ function ResponseViewer(props) {
 
       {/* render loading -> empty -> error -> actual response */}
       {props.isLoading ? (
-        <div className="flex-1 flex flex-col items-center justify-center text-slate-400 gap-2 p-4">
-          <ArrowDownUp className="w-6 h-6 animate-bounce text-indigo-500" />
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+        <div className="flex-1 flex flex-col items-center justify-center text-muted gap-2 p-4">
+          <ArrowDownUp className="w-6 h-6 animate-bounce text-orange-500" />
+          <p className="text-xs font-medium text-ink">
             Sending HTTP request...
           </p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-muted">
             Click <strong>Cancel</strong> above to abort at any time (timeout: 20s).
           </p>
         </div>
       ) : !response ? (
         <div className="flex-1 p-4">
-          <div className="h-full flex flex-col items-center justify-center text-slate-400 gap-2 border-2 border-dashed border-slate-200 dark:border-slate-800/80 rounded-xl p-6">
-            <Sparkles className="w-8 h-8 text-slate-300 dark:text-slate-600" />
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="h-full flex flex-col items-center justify-center text-muted gap-2 border-2 border-dashed border-line rounded-xl p-6 bg-surface/40">
+            <Sparkles className="w-8 h-8 text-orange-500/60" />
+            <p className="text-xs font-medium text-ink">
               Ready to send request
             </p>
-            <p className="text-[11px] text-slate-400 max-w-sm text-center">
+            <p className="text-[11px] text-muted max-w-sm text-center">
               Edit the method, URL, parameters, headers, or body above, then click <strong>Send</strong> to inspect the live response.
             </p>
           </div>
@@ -119,12 +119,12 @@ function ResponseViewer(props) {
         // distinct UI messages for cancelled, timed out, and CORS/network errors
         <div className="flex-1 p-4 overflow-auto">
           {response.errorType === 'aborted' && (
-            <div className="p-4 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs space-y-1">
+            <div className="p-4 rounded-lg bg-panel border border-line text-ink text-xs space-y-1">
               <div className="flex items-center gap-2 font-semibold">
-                <Ban className="w-4 h-4 text-slate-500" />
+                <Ban className="w-4 h-4 text-muted" />
                 <span>Request Cancelled</span>
               </div>
-              <p>{response.error}</p>
+              <p className="text-muted">{response.error}</p>
             </div>
           )}
 
@@ -159,7 +159,7 @@ function ResponseViewer(props) {
         </div>
       ) : (
         <div className="flex-1 flex flex-col min-h-0">
-          <div className="px-4 pt-2 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shrink-0">
+          <div className="px-4 pt-2 flex items-center justify-between border-b border-line bg-surface shrink-0">
             <Tabs
               tabs={responseTabs}
               activeTab={activeTab}
@@ -169,14 +169,14 @@ function ResponseViewer(props) {
 
             <div className="flex items-center gap-2 pb-1.5">
               {activeTab === 'body' && response.isJson && (
-                <div className="flex rounded-md border border-slate-300 dark:border-slate-700 overflow-hidden text-[11px]">
+                <div className="flex rounded-md border border-line overflow-hidden text-[11px]">
                   <button
                     type="button"
                     onClick={() => setViewMode('pretty')}
                     className={`px-2 py-0.5 cursor-pointer transition-colors ${
                       viewMode === 'pretty'
-                        ? 'bg-indigo-600 text-white font-medium'
-                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        ? 'bg-orange-600 text-white font-medium'
+                        : 'bg-surface text-muted hover:bg-panel hover:text-ink'
                     }`}
                   >
                     Pretty
@@ -186,8 +186,8 @@ function ResponseViewer(props) {
                     onClick={() => setViewMode('raw')}
                     className={`px-2 py-0.5 cursor-pointer transition-colors ${
                       viewMode === 'raw'
-                        ? 'bg-indigo-600 text-white font-medium'
-                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        ? 'bg-orange-600 text-white font-medium'
+                        : 'bg-surface text-muted hover:bg-panel hover:text-ink'
                     }`}
                   >
                     Raw
@@ -245,26 +245,26 @@ function ResponseViewer(props) {
           <div className="flex-1 p-4 overflow-auto">
             {activeTab === 'body' ? (
               response.rawBody === '' ? (
-                <div className="p-6 text-center rounded-lg border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
+                <div className="p-6 text-center rounded-lg border border-dashed border-line text-xs text-muted">
                   Empty response body (e.g. HTTP {response.status}).
                 </div>
               ) : response.isJson && viewMode === 'pretty' ? (
                 <JsonViewer jsonText={displayedBody} />
               ) : (
                 // render plain text inside <pre> instead of innerHTML to prevent XSS
-                <pre className="font-mono text-xs text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 overflow-x-auto whitespace-pre-wrap break-words">
+                <pre className="font-mono text-xs text-ink bg-surface p-4 rounded-lg border border-line overflow-x-auto whitespace-pre-wrap break-words">
                   {displayedBody}
                 </pre>
               )
             ) : headerEntries.length === 0 ? (
-              <div className="p-6 text-center rounded-lg border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
+              <div className="p-6 text-center rounded-lg border border-dashed border-line text-xs text-muted">
                 No browser-accessible response headers returned.
               </div>
             ) : (
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+              <div className="rounded-lg border border-line bg-surface overflow-hidden">
                 <table className="w-full text-left border-collapse text-xs font-mono">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-[11px] uppercase text-slate-500">
+                    <tr className="border-b border-line bg-panel/70 text-[11px] uppercase text-muted">
                       <th className="py-2 px-3 font-semibold w-1/3">Header</th>
                       <th className="py-2 px-3 font-semibold">Value</th>
                     </tr>
@@ -273,12 +273,12 @@ function ResponseViewer(props) {
                     {headerEntries.map(([key, value]) => (
                       <tr
                         key={key}
-                        className="border-b border-slate-100 dark:border-slate-800/70 last:border-b-0"
+                        className="border-b border-line/60 last:border-b-0"
                       >
-                        <td className="py-2 px-3 text-indigo-600 dark:text-indigo-400 break-all">
+                        <td className="py-2 px-3 text-cyan-700 dark:text-cyan-400 break-all">
                           {key}
                         </td>
-                        <td className="py-2 px-3 text-slate-700 dark:text-slate-300 break-all">
+                        <td className="py-2 px-3 text-ink break-all">
                           {value}
                         </td>
                       </tr>

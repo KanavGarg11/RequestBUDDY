@@ -594,7 +594,7 @@ function App() {
 
   return (
     <ThemeProvider>
-      <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-50 dark:bg-slate-950 font-sans">
+      <div className="flex flex-col h-screen w-screen overflow-hidden bg-canvas font-sans">
         <Topbar
           activeRequestName={activeRequest.name}
           isModified={isModified}

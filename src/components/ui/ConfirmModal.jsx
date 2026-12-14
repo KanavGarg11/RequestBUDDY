@@ -12,14 +12,14 @@ function ConfirmModal(props) {
       maxWidth="sm"
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-3 text-xs text-slate-600 dark:text-slate-300">
+        <div className="flex items-start gap-3 text-xs text-ink">
           <div className="p-2 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 shrink-0">
             <AlertTriangle className="w-4 h-4" />
           </div>
           <p className="leading-relaxed pt-0.5">{props.message}</p>
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
           <Button variant="ghost" size="sm" onClick={props.onClose}>
             Cancel
           </Button>

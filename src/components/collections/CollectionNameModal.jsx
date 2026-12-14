@@ -38,7 +38,7 @@ function CollectionNameModal(props) {
         <div className="space-y-1.5">
           <label
             htmlFor="collection-name-input"
-            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="block text-xs font-medium text-ink"
           >
             Collection Name
           </label>
@@ -54,7 +54,7 @@ function CollectionNameModal(props) {
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
           <Button variant="ghost" size="sm" onClick={props.onClose}>
             Cancel
           </Button>

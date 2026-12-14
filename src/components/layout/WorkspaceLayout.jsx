@@ -6,7 +6,7 @@ function WorkspaceLayout(props) {
   return (
     // min-w-0 stops long JSON/URL lines from stretching the flex container past screen width
     // overflow-y-auto on mobile lets users scroll cleanly when panels stack vertically
-    <main className="flex-1 flex flex-col min-w-0 bg-white dark:bg-slate-950 overflow-y-auto md:overflow-hidden">
+    <main className="flex-1 flex flex-col min-w-0 bg-canvas overflow-y-auto md:overflow-hidden">
       <RequestComposer
         request={props.request}
         isLoading={props.isLoading}

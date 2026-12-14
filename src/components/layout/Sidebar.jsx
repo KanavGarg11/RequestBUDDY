@@ -89,16 +89,16 @@ function Sidebar(props) {
 
   // on small screens this acts as a fixed slide-over drawer; on desktop it sits inline
   const sidebarStateClass = props.isOpen
-    ? 'w-72 lg:w-80 fixed inset-y-0 left-0 z-30 shadow-2xl md:static md:shadow-none bg-white dark:bg-slate-900 md:bg-slate-50/50 md:dark:bg-slate-900/50'
-    : 'hidden md:flex w-12 items-center bg-slate-50/50 dark:bg-slate-900/50';
+    ? 'w-72 lg:w-80 fixed inset-y-0 left-0 z-30 shadow-2xl md:static md:shadow-none bg-surface md:bg-panel/80'
+    : 'hidden md:flex w-12 items-center bg-panel/80';
   const collectionsTabClass =
     activeTab === 'collections'
-      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-xs font-semibold'
-      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+      ? 'bg-surface text-ink shadow-xs font-semibold'
+      : 'text-muted hover:text-ink';
   const historyTabClass =
     activeTab === 'history'
-      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-xs font-semibold'
-      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+      ? 'bg-surface text-ink shadow-xs font-semibold'
+      : 'text-muted hover:text-ink';
 
   return (
     <>
@@ -107,18 +107,18 @@ function Sidebar(props) {
         <div
           onClick={props.onToggleOpen}
           aria-hidden="true"
-          className="fixed inset-0 bg-slate-900/50 z-20 md:hidden"
+          className="fixed inset-0 bg-black/50 z-20 md:hidden"
         />
       )}
 
       <aside
-        className={`border-r border-slate-200 dark:border-slate-800 flex flex-col transition-all duration-200 shrink-0 ${sidebarStateClass}`}
+        className={`border-r border-line flex flex-col transition-all duration-200 shrink-0 ${sidebarStateClass}`}
       >
         {/* top collapse/expand bar */}
-        <div className="h-10 px-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between w-full">
+        <div className="h-10 px-3 border-b border-line flex items-center justify-between w-full">
           {props.isOpen ? (
             <>
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-muted uppercase tracking-wider">
                 Workspace
               </span>
               <Button
@@ -147,7 +147,7 @@ function Sidebar(props) {
         {props.isOpen && (
           <>
             {/* quick create buttons */}
-            <div className="p-3 border-b border-slate-200 dark:border-slate-800 flex gap-1.5">
+            <div className="p-3 border-b border-line flex gap-1.5">
               <Button
                 variant="primary"
                 size="xs"
@@ -170,7 +170,7 @@ function Sidebar(props) {
 
             {/* collections/history switcher + search + filters */}
             <div className="px-3 pt-2">
-              <div className="grid grid-cols-2 p-0.5 bg-slate-200/80 dark:bg-slate-800 rounded-md text-xs font-medium">
+              <div className="grid grid-cols-2 p-0.5 bg-elevated rounded-md text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => setActiveTab('collections')}
@@ -190,7 +190,7 @@ function Sidebar(props) {
               </div>
 
               <div className="relative mt-2.5">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1.5 text-slate-400 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1.5 text-muted pointer-events-none" />
                 <Input
                   inputRef={props.searchInputRef}
                   size="sm"
@@ -207,7 +207,7 @@ function Sidebar(props) {
                     value={methodFilter}
                     onChange={(e) => setMethodFilter(e.target.value)}
                     aria-label="Filter history by HTTP method"
-                    className="h-7 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-2 text-[11px] font-mono text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="h-7 rounded-md border border-line bg-surface px-2 text-[11px] font-mono text-ink focus:outline-none focus:ring-1 focus:ring-orange-500"
                   >
                     <option value="ALL">Method: All</option>
                     {HTTP_METHODS.map((m) => (
@@ -221,7 +221,7 @@ function Sidebar(props) {
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
                     aria-label="Filter history by status code"
-                    className="h-7 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-2 text-[11px] font-mono text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="h-7 rounded-md border border-line bg-surface px-2 text-[11px] font-mono text-ink focus:outline-none focus:ring-1 focus:ring-orange-500"
                   >
                     <option value="ALL">Status: All</option>
                     <option value="2xx">2xx Success</option>
@@ -238,7 +238,7 @@ function Sidebar(props) {
             <div className="flex-1 overflow-y-auto px-2 py-3 space-y-2">
               {activeTab === 'collections' ? (
                 filteredCollections.length === 0 ? (
-                  <div className="text-center py-8 px-4 text-xs text-slate-400 space-y-2">
+                  <div className="text-center py-8 px-4 text-xs text-muted space-y-2">
                     <FileCode className="w-6 h-6 mx-auto opacity-50" />
                     <p>
                       {props.collections.length === 0
@@ -257,27 +257,27 @@ function Sidebar(props) {
                     return (
                       <div key={col.id} className="space-y-1">
                         {/* keeping folder toggle and rename/delete as sibling buttons avoids invalid nested <button>s */}
-                        <div className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors group">
+                        <div className="flex items-center justify-between px-1.5 py-1 rounded hover:bg-elevated/70 transition-colors group">
                           <button
                             type="button"
                             onClick={() => toggleCollection(col.id)}
-                            className="flex-1 flex items-center gap-1.5 min-w-0 text-xs font-medium text-slate-700 dark:text-slate-300 text-left cursor-pointer"
+                            className="flex-1 flex items-center gap-1.5 min-w-0 text-xs font-medium text-ink text-left cursor-pointer"
                           >
                             {isExpanded ? (
-                              <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                              <ChevronDown className="w-3.5 h-3.5 text-muted shrink-0" />
                             ) : (
-                              <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                              <ChevronRight className="w-3.5 h-3.5 text-muted shrink-0" />
                             )}
                             {isExpanded ? (
-                              <FolderOpen className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                              <FolderOpen className="w-3.5 h-3.5 text-orange-500 shrink-0" />
                             ) : (
-                              <Folder className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                              <Folder className="w-3.5 h-3.5 text-orange-500 shrink-0" />
                             )}
                             <span className="truncate font-semibold">{col.name}</span>
                           </button>
 
                           <div className="flex items-center gap-0.5 shrink-0 ml-1">
-                            <span className="text-[10px] text-slate-400 font-mono px-1 group-hover:hidden">
+                            <span className="text-[10px] text-muted font-mono px-1 group-hover:hidden">
                               {col.matchingRequests.length}
                             </span>
                             <div className="hidden group-hover:flex items-center gap-0.5">
@@ -286,7 +286,7 @@ function Sidebar(props) {
                                 onClick={() => props.onRenameCollection(col)}
                                 title="Rename collection"
                                 aria-label={`Rename ${col.name}`}
-                                className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 cursor-pointer"
+                                className="p-1 rounded text-muted hover:text-ink hover:bg-elevated cursor-pointer"
                               >
                                 <Pencil className="w-3 h-3" />
                               </button>
@@ -295,7 +295,7 @@ function Sidebar(props) {
                                 onClick={() => props.onDeleteCollection(col)}
                                 title="Delete collection"
                                 aria-label={`Delete ${col.name}`}
-                                className="p-1 rounded text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/60 cursor-pointer"
+                                className="p-1 rounded text-muted hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/60 cursor-pointer"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
@@ -306,15 +306,15 @@ function Sidebar(props) {
                         {isExpanded && (
                           <div className="pl-4 space-y-0.5">
                             {col.matchingRequests.length === 0 ? (
-                              <p className="text-[11px] text-slate-400 italic px-2 py-1">
+                              <p className="text-[11px] text-muted italic px-2 py-1">
                                 Empty collection
                               </p>
                             ) : (
                               col.matchingRequests.map((req) => {
                                 const isSelected = props.activeRequestId === req.id;
                                 const itemClass = isSelected
-                                  ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 font-medium'
-                                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/40 dark:hover:bg-slate-800/40 hover:text-slate-900 dark:hover:text-slate-200';
+                                  ? 'bg-orange-500/12 text-orange-700 dark:text-orange-300 font-medium border border-orange-500/25'
+                                  : 'text-muted hover:bg-elevated/60 hover:text-ink border border-transparent';
 
                                 return (
                                   <div
@@ -336,7 +336,7 @@ function Sidebar(props) {
                                         onClick={() => props.onDuplicateRequest(req)}
                                         title="Duplicate request"
                                         aria-label={`Duplicate ${req.name}`}
-                                        className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 cursor-pointer"
+                                        className="p-1 rounded text-muted hover:text-ink hover:bg-elevated cursor-pointer"
                                       >
                                         <Copy className="w-3 h-3" />
                                       </button>
@@ -345,7 +345,7 @@ function Sidebar(props) {
                                         onClick={() => props.onDeleteRequest(req)}
                                         title="Delete request"
                                         aria-label={`Delete ${req.name}`}
-                                        className="p-1 rounded text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/60 cursor-pointer"
+                                        className="p-1 rounded text-muted hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/60 cursor-pointer"
                                       >
                                         <Trash2 className="w-3 h-3" />
                                       </button>
@@ -363,7 +363,7 @@ function Sidebar(props) {
               ) : (
                 <div className="space-y-1">
                   <div className="flex items-center justify-between px-2 mb-1">
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-muted">
                       Recent Logs ({filteredHistory.length})
                     </span>
                     {props.history.length > 0 && (
@@ -379,7 +379,7 @@ function Sidebar(props) {
                   </div>
 
                   {filteredHistory.length === 0 ? (
-                    <div className="text-center py-8 px-4 text-xs text-slate-400 space-y-2">
+                    <div className="text-center py-8 px-4 text-xs text-muted space-y-2">
                       <Clock className="w-6 h-6 mx-auto opacity-50" />
                       <p>
                         {hasActiveHistoryFilters
@@ -406,11 +406,11 @@ function Sidebar(props) {
                         key={item.id}
                         type="button"
                         onClick={() => props.onSelectRequest(item.requestSnapshot)}
-                        className="w-full flex items-center justify-between px-2 py-1.5 rounded text-xs hover:bg-slate-200/40 dark:hover:bg-slate-800/40 text-left transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between px-2 py-1.5 rounded text-xs hover:bg-elevated/60 text-left transition-colors cursor-pointer"
                       >
                         <div className="flex items-center gap-1.5 truncate">
                           <MethodBadge method={item.method} size="xs" />
-                          <span className="font-mono text-[11px] truncate text-slate-700 dark:text-slate-300">
+                          <span className="font-mono text-[11px] truncate text-ink">
                             {item.url}
                           </span>
                         </div>
@@ -423,7 +423,7 @@ function Sidebar(props) {
                             </span>
                           )}
                           {typeof item.durationMs === 'number' && (
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-[10px] text-muted font-mono">
                               {formatDuration(item.durationMs)}
                             </span>
                           )}

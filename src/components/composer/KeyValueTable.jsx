@@ -40,7 +40,7 @@ function KeyValueTable(props) {
     <div className="space-y-2">
       {/* show empty state card if there are no rows yet */}
       {rows.length === 0 ? (
-        <div className="py-6 px-4 text-center rounded-lg border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
+        <div className="py-6 px-4 text-center rounded-lg border border-dashed border-line text-xs text-muted">
           <p className="mb-2">{props.emptyMessage || 'No rows added yet.'}</p>
           <Button variant="outline" size="xs" onClick={handleAddRow}>
             <Plus className="w-3.5 h-3.5" />
@@ -49,7 +49,7 @@ function KeyValueTable(props) {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-[28px_1fr_1fr_32px] gap-2 px-1 text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+          <div className="grid grid-cols-[28px_1fr_1fr_32px] gap-2 px-1 text-[11px] font-medium text-muted uppercase tracking-wider">
             <span className="text-center">On</span>
             <span>{props.keyLabel || 'Key'}</span>
             <span>{props.valueLabel || 'Value'}</span>
@@ -71,7 +71,7 @@ function KeyValueTable(props) {
                         checked={row.enabled}
                         onChange={() => handleUpdateRow(row.id, 'enabled', !row.enabled)}
                         aria-label="Enable row"
-                        className="h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-700 accent-indigo-600 cursor-pointer"
+                        className="h-3.5 w-3.5 rounded border-line accent-orange-600 cursor-pointer"
                       />
                     </div>
 
@@ -96,7 +96,7 @@ function KeyValueTable(props) {
                       onClick={() => handleDeleteRow(row.id)}
                       title="Delete row"
                       aria-label="Delete row"
-                      className="text-slate-400 hover:text-rose-500"
+                      className="text-muted hover:text-rose-500"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>

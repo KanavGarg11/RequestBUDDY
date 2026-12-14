@@ -26,7 +26,7 @@ function Toast(props) {
   } else if (type === 'error') {
     styleClass = 'bg-rose-600 text-white border-rose-500';
   } else if (type === 'info') {
-    styleClass = 'bg-slate-800 text-white border-slate-700';
+    styleClass = 'bg-surface text-ink border-line';
   }
 
   return (

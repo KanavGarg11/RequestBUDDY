@@ -5,18 +5,18 @@ function Button(props) {
   const extraClass = props.className || '';
 
   const baseStyles =
-    'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-md select-none cursor-pointer';
+    'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 rounded-md select-none cursor-pointer';
 
-  // variant style lookup table
+  // variant style lookup table (burnt orange primary brand button matching RequestBUDDY logo)
   const variants = {
     primary:
-      'bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 shadow-sm shadow-indigo-500/20',
+      'bg-orange-600 text-white hover:bg-orange-700 active:bg-orange-800 shadow-sm shadow-orange-500/20',
     secondary:
-      'bg-slate-200 text-slate-800 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 active:bg-slate-300 dark:active:bg-slate-600',
+      'bg-elevated text-ink hover:opacity-90',
     outline:
-      'border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
+      'border border-line text-ink bg-surface hover:bg-panel',
     ghost:
-      'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100',
+      'text-muted hover:bg-elevated/70 hover:text-ink',
     danger:
       'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 shadow-sm shadow-rose-500/20',
   };

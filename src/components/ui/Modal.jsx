@@ -43,7 +43,7 @@ function Modal(props) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm"
     >
       {/* clicking the dark backdrop closes the modal */}
       <div
@@ -52,15 +52,15 @@ function Modal(props) {
         aria-hidden="true"
       />
       <div
-        className={`relative w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-10 overflow-hidden ${widthClass}`}
+        className={`relative w-full rounded-xl bg-surface border border-line shadow-2xl z-10 overflow-hidden ${widthClass}`}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line bg-panel/60">
           <div>
-            <h3 id="modal-title" className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 id="modal-title" className="text-sm font-semibold text-ink">
               {props.title}
             </h3>
             {props.description && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{props.description}</p>
+              <p className="text-xs text-muted mt-0.5">{props.description}</p>
             )}
           </div>
           <Button

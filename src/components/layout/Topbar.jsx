@@ -28,7 +28,7 @@ function Topbar(props) {
   };
 
   return (
-    <header className="h-12 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md px-4 flex items-center justify-between z-20 shrink-0">
+    <header className="h-12 border-b border-line bg-surface/90 backdrop-blur-md px-4 flex items-center justify-between z-20 shrink-0">
       <div className="flex items-center gap-3">
         {/* hamburger menu button only shows on mobile (< 768px) to open sidebar drawer */}
         <Button
@@ -48,22 +48,22 @@ function Topbar(props) {
             alt="RequestBUDDY logo"
             className="w-7 h-7 rounded-lg object-cover shadow-sm"
           />
-          <span className="font-semibold text-sm tracking-tight text-slate-900 dark:text-slate-100 hidden sm:inline">
+          <span className="font-semibold text-sm tracking-tight text-ink hidden sm:inline">
             Request<span className="text-orange-500">BUDDY</span>
           </span>
         </div>
 
-        <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
+        <div className="h-4 w-px bg-line hidden sm:block" />
 
         {/* active request title + orange dot when there are unsaved edits */}
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-slate-400 dark:text-slate-500 hidden md:inline">Request:</span>
-          <span className="font-medium text-slate-800 dark:text-slate-200 max-w-[200px] sm:max-w-xs truncate">
+          <span className="text-muted hidden md:inline">Request:</span>
+          <span className="font-medium text-ink max-w-[200px] sm:max-w-xs truncate">
             {activeRequestName}
           </span>
           {isModified && (
             <span
-              className="w-2 h-2 rounded-full bg-amber-500"
+              className="w-2 h-2 rounded-full bg-orange-500"
               title="Unsaved changes"
             />
           )}
@@ -71,7 +71,7 @@ function Topbar(props) {
       </div>
 
       {/* small badge reminding users requests run straight from browser */}
-      <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-600 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/50">
+      <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-panel text-[11px] text-muted border border-line">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
         <span>Browser Runtime (CORS Enforced)</span>
       </div>
@@ -118,40 +118,40 @@ function Topbar(props) {
         title="RequestBUDDY Guide & Shortcuts"
         description="Keyboard shortcuts and browser networking principles"
       >
-        <div className="space-y-4 text-xs text-slate-600 dark:text-slate-300">
+        <div className="space-y-4 text-xs text-muted">
           <div>
-            <h4 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">
+            <h4 className="font-semibold text-ink mb-2">
               Keyboard Shortcuts
             </h4>
-            <div className="space-y-1.5 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800">
+            <div className="space-y-1.5 bg-panel p-2.5 rounded-lg border border-line">
               <div className="flex justify-between items-center">
                 <span>Send active request</span>
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-[10px] font-mono shadow-sm">
+                <kbd className="px-1.5 py-0.5 bg-surface border border-line rounded text-[10px] font-mono text-ink shadow-xs">
                   Ctrl / ⌘ + Enter
                 </kbd>
               </div>
               <div className="flex justify-between items-center">
                 <span>Save to collection</span>
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-[10px] font-mono shadow-sm">
+                <kbd className="px-1.5 py-0.5 bg-surface border border-line rounded text-[10px] font-mono text-ink shadow-xs">
                   Ctrl / ⌘ + S
                 </kbd>
               </div>
               <div className="flex justify-between items-center">
                 <span>Toggle sidebar</span>
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-[10px] font-mono shadow-sm">
+                <kbd className="px-1.5 py-0.5 bg-surface border border-line rounded text-[10px] font-mono text-ink shadow-xs">
                   Ctrl / ⌘ + B
                 </kbd>
               </div>
               <div className="flex justify-between items-center">
                 <span>Search collections / history</span>
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-[10px] font-mono shadow-sm">
+                <kbd className="px-1.5 py-0.5 bg-surface border border-line rounded text-[10px] font-mono text-ink shadow-xs">
                   Ctrl / ⌘ + K
                 </kbd>
               </div>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-2 border-t border-line">
             <div className="flex items-start gap-2 text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 p-3 rounded-lg border border-amber-200 dark:border-amber-900/50">
               <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
               <div>

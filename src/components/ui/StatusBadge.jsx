@@ -4,7 +4,7 @@ function StatusBadge(props) {
     return null;
   }
 
-  let color = 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300';
+  let color = 'bg-elevated text-ink';
   if (props.status >= 200 && props.status < 300) {
     color = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-500/20';
   } else if (props.status >= 300 && props.status < 400) {

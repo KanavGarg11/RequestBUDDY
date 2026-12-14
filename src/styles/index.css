@@ -3,41 +3,53 @@
 /* tell tailwind v4 to activate dark: classes whenever .dark is on html tag */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* semantic color tokens so light & dark themes switch cleanly from CSS variables */
+@theme inline {
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --color-canvas: var(--bg-canvas);
+  --color-panel: var(--bg-panel);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-line: var(--border-line);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
 }
 
 @layer base {
-  /* light mode base palette */
+  /* light mode: warm paper & stone palette (distinct from generic cold gray/slate UIs) */
   :root {
-    --color-bg: #f8fafc;
-    --color-surface: #ffffff;
-    --color-border: #e2e8f0;
-    --color-text: #0f172a;
-    --color-muted: #64748b;
+    --bg-canvas: #f6f4ef;
+    --bg-panel: #eeebe4;
+    --bg-surface: #ffffff;
+    --bg-elevated: #e4e0d6;
+    --border-line: #dcd6ca;
+    --text-ink: #1c1b18;
+    --text-muted: #6b665c;
   }
 
-  /* overrides when ThemeContext puts class="dark" on <html> */
+  /* dark mode: deep obsidian matching the RequestBUDDY mascot background */
   .dark {
-    --color-bg: #090d16;
-    --color-surface: #0f172a;
-    --color-border: #1e293b;
-    --color-text: #f8fafc;
-    --color-muted: #94a3b8;
+    --bg-canvas: #0b0e14;
+    --bg-panel: #11151e;
+    --bg-surface: #161b26;
+    --bg-elevated: #1e2534;
+    --border-line: #252d3e;
+    --text-ink: #eef1f6;
+    --text-muted: #8b95a7;
   }
 
   * {
-    border-color: var(--color-border);
+    border-color: var(--border-line);
   }
 
   body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 }
 
-/* slim scrollbars so response panels dont look bulky */
+/* slim scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -48,16 +60,16 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
+  background: rgba(107, 102, 92, 0.3);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
+  background: rgba(139, 149, 167, 0.3);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.6);
+  background: rgba(107, 102, 92, 0.55);
 }
 
 /* tone down animations if user enabled reduce motion in OS settings */

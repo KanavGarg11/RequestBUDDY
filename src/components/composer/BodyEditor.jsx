@@ -58,14 +58,14 @@ function BodyEditor(props) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider mr-1">
+          <span className="text-[11px] font-medium text-muted uppercase tracking-wider mr-1">
             Body Type:
           </span>
           {BODY_MODES.map((mode) => {
             const isSelected = props.bodyMode === mode.id;
             const modeClass = isSelected
-              ? 'bg-indigo-600 text-white border-indigo-600'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+              ? 'bg-orange-600 text-white border-orange-600'
+              : 'bg-surface text-ink border-line hover:bg-panel';
 
             return (
               <button
@@ -82,7 +82,7 @@ function BodyEditor(props) {
 
         {props.bodyMode === 'json' && (
           <Button variant="outline" size="xs" onClick={handleFormatJson}>
-            <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+            <Sparkles className="w-3.5 h-3.5 text-orange-500" />
             <span>Format JSON</span>
           </Button>
         )}
@@ -99,7 +99,7 @@ function BodyEditor(props) {
       )}
 
       {props.bodyMode === 'none' ? (
-        <div className="py-6 px-4 text-center rounded-lg border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
+        <div className="py-6 px-4 text-center rounded-lg border border-dashed border-line text-xs text-muted">
           This request does not have a body. Choose <strong>JSON</strong> or <strong>Plain Text</strong> above to attach payload data.
         </div>
       ) : (
@@ -114,7 +114,7 @@ function BodyEditor(props) {
                 ? '{\n  "title": "Hello RequestBUDDY",\n  "completed": false\n}'
                 : 'Enter plain text request body...'
             }
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-xs font-mono text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-y"
+            className="w-full rounded-lg border border-line bg-surface p-3 text-xs font-mono text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 resize-y"
           />
 
           {jsonError && (
@@ -125,7 +125,7 @@ function BodyEditor(props) {
           )}
 
           {props.bodyMode === 'json' && !jsonError && (
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-muted">
               Content-Type: <code className="font-mono">application/json</code> will be added automatically unless you set a custom Content-Type header.
             </p>
           )}

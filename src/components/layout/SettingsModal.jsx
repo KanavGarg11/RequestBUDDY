@@ -19,18 +19,18 @@ function SettingsModal(props) {
         <div className="space-y-1.5">
           <label
             htmlFor="history-limit-select"
-            className="block font-medium text-slate-700 dark:text-slate-300"
+            className="block font-medium text-ink"
           >
             History Retention Limit
           </label>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-muted">
             Maximum number of recent requests saved in browser localStorage.
           </p>
           <select
             id="history-limit-select"
             value={props.historyLimit}
             onChange={(e) => props.onChangeHistoryLimit(Number(e.target.value))}
-            className="flex h-8 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-2.5 py-1 text-xs font-mono text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="flex h-8 w-full rounded-md border border-line bg-surface px-2.5 py-1 text-xs font-mono text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
           >
             {HISTORY_LIMIT_OPTIONS.map((limit) => (
               <option key={limit} value={limit}>
@@ -41,13 +41,13 @@ function SettingsModal(props) {
         </div>
 
         {/* reminder that everything stays local in browser storage */}
-        <div className="flex items-start gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
-          <Database className="w-4 h-4 shrink-0 mt-0.5 text-indigo-500" />
+        <div className="flex items-start gap-2 p-3 rounded-lg bg-panel border border-line text-ink">
+          <Database className="w-4 h-4 shrink-0 mt-0.5 text-cyan-600 dark:text-cyan-400" />
           <div className="space-y-1">
-            <p className="font-semibold text-slate-800 dark:text-slate-200">
+            <p className="font-semibold text-ink">
               100% Local Browser Storage
             </p>
-            <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] leading-relaxed text-muted">
               Collections, saved requests, history, and theme preferences stay on your device via{' '}
               <code className="font-mono">localStorage</code>.
             </p>
@@ -62,7 +62,7 @@ function SettingsModal(props) {
         </div>
 
         {/* reset workspace back to bundled sample collections */}
-        <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between pt-3 border-t border-line">
           <Button variant="outline" size="xs" onClick={props.onRequestResetSample}>
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Restore Sample Data</span>
